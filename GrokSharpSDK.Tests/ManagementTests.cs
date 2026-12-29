@@ -44,6 +44,7 @@ public sealed class ManagementTests
         }
         await Assert.That(installed).IsNotNull();
         await Assert.That(installed!.InstalledVersion).IsEqualTo(GrokCliCompatibility.TargetVersion);
+        await Assert.That(Path.GetFileNameWithoutExtension(installed.LaunchCommand.ExecutablePath)).IsEqualTo("grok-native");
         var serialized = JsonSerializer.Serialize(installed.LaunchCommand, ManagementJsonContext.Default.CliLaunchCommand);
         var launch = JsonSerializer.Deserialize(serialized, ManagementJsonContext.Default.CliLaunchCommand)!;
         using var native = new GrokClient(fixture.ClientOptions with { LaunchCommand = launch });

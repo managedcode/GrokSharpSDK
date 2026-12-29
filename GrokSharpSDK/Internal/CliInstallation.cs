@@ -74,7 +74,8 @@ internal static class CliInstallation
                     throw new InvalidOperationException("The official Grok package installation failed.");
                 }
                 yield return new(CliInstallationStage.Verifying, stdout, stderr);
-                var executable = Path.Combine(environment["GROK_HOME"], "bin", OperatingSystem.IsWindows() ? "grok.exe" : "grok");
+                var executable = Path.Combine(root, "node_modules", "@xai-official", "grok", "bin",
+                    OperatingSystem.IsWindows() ? "grok-native.exe" : "grok-native");
                 var native = new CliLaunchCommand(executable);
                 var version = CliMetadataProbe.ReadVersion(processOptions with { LaunchCommand = native },
                     options.InstallTimeout, options.MaximumOutputCharacters);

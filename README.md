@@ -2,14 +2,14 @@
 
 .NET 10 SDK for the official [Grok Build coding agent](https://github.com/xai-org/grok-build), with a Microsoft.Extensions.AI `IChatClient` adapter.
 
-The SDK runs the installed Grok CLI. Grok owns agent tools, provider requests, sign-in credentials and persisted conversations. Compatibility target: `@xai-official/grok@1.0.70`. This is a ManagedCode project, independent of xAI.
+The SDK runs the installed Grok CLI. Grok owns agent tools, provider requests, sign-in credentials and persisted conversations. Compatibility target: `@xai-official/grok@1.0.122`. This is a ManagedCode project, independent of xAI.
 
 ## Install
 
 Install the native CLI first:
 
 ```sh
-npm install -g @xai-official/grok@1.0.70
+npm install -g @xai-official/grok@1.0.122
 grok --version
 grok login --device-auth
 ```
@@ -19,7 +19,9 @@ Package IDs:
 - `ManagedCode.GrokSharpSDK` — process execution, native events, sessions and sign-in.
 - `ManagedCode.GrokSharpSDK.Extensions.AI` — optional MEAI adapter and DI.
 
-Package version `1.0.70.2` means Grok CLI `1.0.70`, wrapper revision `2`. Core and adapter always share the same version.
+Package version `1.0.122.1` means Grok CLI `1.0.122`, wrapper revision `1`. Core and adapter always share the same version.
+
+The native non-interactive CLI takes text prompts. The adapter rejects audio attachments before executing a turn. Applications can pass a user-reviewed transcript as text.
 
 Both libraries target `net10.0`. A package is available only after a successful NuGet publication; check the repository's release status before installing a new version. The native CLI is a separate prerequisite.
 

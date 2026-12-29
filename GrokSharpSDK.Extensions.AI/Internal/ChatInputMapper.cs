@@ -37,6 +37,10 @@ internal static class ChatInputMapper
             {
                 throw new NotSupportedException("Only user, assistant, system and developer text messages are supported.");
             }
+            if (message.Contents.Any(content => content is DataContent data && data.MediaType.StartsWith("audio/", StringComparison.OrdinalIgnoreCase)))
+            {
+                throw new NotSupportedException("The Grok CLI agent accepts text prompts. Supply a reviewed transcript instead of audio.");
+            }
             if (message.Contents.Any(content => content is not TextContent))
             {
                 throw new NotSupportedException("GrokChatClient accepts text content only. Native Grok tools run inside the CLI.");

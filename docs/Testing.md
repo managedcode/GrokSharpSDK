@@ -3,7 +3,8 @@
 Requires .NET 10 and the real pinned Grok CLI:
 
 ```sh
-npm install --prefix artifacts/cli --no-save --package-lock=false @xai-official/grok@1.0.70
+npm install --prefix artifacts/cli --no-save --package-lock=false @xai-official/grok@1.0.122
+export GROK_TEST_EXECUTABLE="$PWD/artifacts/cli/node_modules/@xai-official/grok/bin/grok-native"
 dotnet format ManagedCode.GrokSharpSDK.slnx
 dotnet build ManagedCode.GrokSharpSDK.slnx -c Release -warnaserror
 dotnet test --solution ManagedCode.GrokSharpSDK.slnx -c Release --max-parallel-test-modules 1 -v quiet --maximum-parallel-tests 20 --progress on --ansi on --treenode-filter '/*/*/*/*[RequiresGrokAuth!=true]'

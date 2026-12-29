@@ -5,7 +5,7 @@ namespace ManagedCode.GrokSharpSDK.Models;
 
 public static class GrokCliCompatibility
 {
-    public const string TargetVersion = "1.0.70";
+    public const string TargetVersion = "1.0.122";
 }
 
 public sealed class CliLaunchCommand

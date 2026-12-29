@@ -80,6 +80,23 @@ public sealed class ChatClientTests
     }
 
     [Test]
+    public async Task AudioInMixedInputFailsBeforeRunningNativeAgent()
+    {
+        await using var fixture = await NativeFixture.CreateAsync();
+        using var client = new GrokChatClient(new() { ClientOptions = fixture.ClientOptions, RunOptions = fixture.RunOptions });
+        var mixed = new ChatMessage(ChatRole.User, [new TextContent("private"), new DataContent(new byte[] { 1, 2 }, "audio/wav")]);
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await client.GetResponseAsync([mixed]));
+        await Assert.ThrowsAsync<NotSupportedException>(async () =>
+        {
+            await foreach (var _ in client.GetStreamingResponseAsync([mixed]))
+            {
+                Assert.Fail("Unexpected output for unsupported audio.");
+            }
+        });
+        await Assert.That(fixture.Requests.IsEmpty).IsTrue();
+    }
+
+    [Test]
     public async Task UnsupportedOptions_RejectBeforeExecution_ThenValidCallSucceeds()
     {
         await using var fixture = await NativeFixture.CreateAsync();
