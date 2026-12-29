@@ -1,6 +1,6 @@
 # Verification
 
-Requires .NET 10 and the real pinned Grok CLI:
+Requires the .NET 11 SDK, both .NET 10 and .NET 11 runtimes including ASP.NET Core, and the real pinned Grok CLI.
 
 ```sh
 npm install --prefix artifacts/cli --no-save --package-lock=false @xai-official/grok@1.0.122

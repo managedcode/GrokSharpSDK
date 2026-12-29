@@ -19,7 +19,9 @@ jobs:
           ref: ${{ github.event.workflow_run.head_sha }}
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: |-
+            10.0.x
+            11.0.x
       - name: Build verified source
         run: dotnet build ManagedCode.GrokSharpSDK.slnx -c Release -warnaserror
       - name: Pack SDK and adapter

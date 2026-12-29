@@ -1,6 +1,6 @@
 # Architecture
 
-ManagedCode.GrokSharpSDK is a .NET 10 client for the official Grok Build CLI. The core executes native streaming-json turns, resumes native sessions and owns sign-in lifetimes. Extensions.AI implements Microsoft.Extensions.AI.IChatClient and DI registration.
+ManagedCode.GrokSharpSDK is a .NET 10 and 11 client for the official Grok Build CLI. The core executes native streaming-json turns, resumes native sessions and owns sign-in lifetimes. Extensions.AI implements Microsoft.Extensions.AI.IChatClient and DI registration.
 
 ```mermaid
 flowchart LR

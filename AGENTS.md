@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Project: ManagedCode.GrokSharpSDK. .NET 10, C# 14, TUnit, Microsoft.Extensions.AI.
+Project: ManagedCode.GrokSharpSDK. .NET 10 and 11, C# 15, TUnit, Microsoft.Extensions.AI.
 
 ## Scope and ownership
 
